@@ -35,6 +35,7 @@ public class frameUser extends javax.swing.JFrame {
         model.addColumn("Nama Lengkap");
         model.addColumn("Level");
         
+        tblDataUser.setModel(model);// PENTING
         tampilkanData();
     }
 }
@@ -361,7 +362,7 @@ public class frameUser extends javax.swing.JFrame {
     private void btnHapusActionPerformed(java.awt.event.ActionEvent evt) {
         String id = txtIDUser.getText();
         if (id.isEmpty()) {
-             JOptionPane.showMessageDialog(this, "ID User harus diisi untuk hapus!");
+             JOptionPane.showMessageDialog(this, "ID User harus diisi untuk hSapus!");
              return;
         }
 

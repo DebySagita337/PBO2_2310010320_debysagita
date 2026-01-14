@@ -4,6 +4,11 @@
  */
 package Frame;
 
+import configDB.crud; // Pastikan class crud ada di package configDB
+import java.sql.ResultSet;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author ASUS
@@ -15,6 +20,26 @@ public class Parameter_oseanografi extends javax.swing.JFrame {
      */
     public Parameter_oseanografi() {
         initComponents();
+        this.setLocationRelativeTo(null);
+        
+        // 2. Inisialisasi objek crud
+        objekKu = new crud();
+        
+        // 3. Panggil method tampilkan data
+        tampilkanData();
+    }
+    
+    // 4. Buat method tampilkanData (Pastikan Anda sudah membuat JTable di Desain, misal namanya: tabelParameter)
+    public void tampilkanData() {
+        // Contoh query, sesuaikan dengan nama tabel di database Anda
+        String sql = "SELECT * FROM parameter_oseanografi"; 
+        
+        // Jika Anda menggunakan method tampilTabel di class crud:
+        // objekKu.tampilTabel(tabelParameter, sql); 
+        
+        // ATAU jika manual (hanya contoh logic):
+        // ResultSet rs = objekKu.ambilData(sql);
+        // tabelParameter.setModel(DbUtils.resultSetToTableModel(rs));
     }
 
     /**
@@ -35,9 +60,9 @@ public class Parameter_oseanografi extends javax.swing.JFrame {
         txtNamaParameter = new javax.swing.JTextField();
         txtSatuan = new javax.swing.JTextField();
         txtKeterangan = new javax.swing.JTextField();
-        Tambah = new javax.swing.JTextField();
-        Ubah = new javax.swing.JTextField();
-        Hapus = new javax.swing.JTextField();
+        btnSimpan = new javax.swing.JButton();
+        btnUbah = new javax.swing.JButton();
+        btnHapus = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -57,11 +82,21 @@ public class Parameter_oseanografi extends javax.swing.JFrame {
             }
         });
 
-        Tambah.setText("Tambah");
+        btnSimpan.setText("Simpan");
+        btnSimpan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSimpanActionPerformed(evt);
+            }
+        });
 
-        Ubah.setText("Ubah");
+        btnUbah.setText("Ubah");
+        btnUbah.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnUbahActionPerformed(evt);
+            }
+        });
 
-        Hapus.setText("Hapus");
+        btnHapus.setText("Hapus");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -74,24 +109,24 @@ public class Parameter_oseanografi extends javax.swing.JFrame {
                         .addComponent(jLabel1))
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(Tambah, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(jLabel2)
-                                .addComponent(jLabel3)
-                                .addComponent(jLabel4)
-                                .addComponent(jLabel5)))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel2)
+                            .addComponent(jLabel3)
+                            .addComponent(jLabel4)
+                            .addComponent(jLabel5)
+                            .addComponent(btnSimpan, javax.swing.GroupLayout.Alignment.TRAILING))
                         .addGap(53, 53, 53)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(txtIDParameter)
-                            .addComponent(txtNamaParameter)
-                            .addComponent(txtSatuan)
-                            .addComponent(txtKeterangan)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(txtIDParameter, javax.swing.GroupLayout.DEFAULT_SIZE, 152, Short.MAX_VALUE)
+                                .addComponent(txtNamaParameter)
+                                .addComponent(txtSatuan)
+                                .addComponent(txtKeterangan))
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(Ubah, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 45, Short.MAX_VALUE)
-                                .addComponent(Hapus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-                .addContainerGap(100, Short.MAX_VALUE))
+                                .addComponent(btnUbah)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 62, Short.MAX_VALUE)
+                                .addComponent(btnHapus)))))
+                .addGap(46, 46, 46))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -114,12 +149,12 @@ public class Parameter_oseanografi extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel5)
                     .addComponent(txtKeterangan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 55, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 53, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(Tambah, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(Ubah, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(Hapus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(47, 47, 47))
+                    .addComponent(btnSimpan)
+                    .addComponent(btnUbah)
+                    .addComponent(btnHapus))
+                .addGap(48, 48, 48))
         );
 
         pack();
@@ -128,6 +163,48 @@ public class Parameter_oseanografi extends javax.swing.JFrame {
     private void txtIDParameterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtIDParameterActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtIDParameterActionPerformed
+
+    private void btnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSimpanActionPerformed
+                                       
+        try {
+            if (txtIDParameter.getText().isEmpty()) {
+                JOptionPane.showMessageDialog(this, "ID Parameter tidak boleh kosong!");
+                return;
+            }
+            // Pastikan method 'simpanParameter' ada di class crud Anda
+            objekKu.simpanParameter(
+                txtIDParameter.getText(), 
+                txtNamaParameter.getText(), 
+                txtSatuan.getText(), 
+                txtKeterangan.getText()
+            );
+            tampilkanData(); // Refresh tabel
+            JOptionPane.showMessageDialog(this, "Data Berhasil Disimpan");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error Simpan: " + e.getMessage());
+        }
+    }
+    }//GEN-LAST:event_btnSimpanActionPerformed
+
+    private void btnUbahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUbahActionPerformed
+       try {
+            if (txtIDParameter.getText().isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Pilih data / Isi ID untuk mengubah!");
+                return;
+            }
+            // Pastikan method 'ubahParameter' ada di class crud Anda
+            objekKu.ubahParameter(
+                txtIDParameter.getText(), 
+                txtNamaParameter.getText(), 
+                txtSatuan.getText(), 
+                txtKeterangan.getText()
+            );
+            tampilkanData();
+            JOptionPane.showMessageDialog(this, "Data Berhasil Diubah");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error Ubah: " + e.getMessage());
+        }
+    }//GEN-LAST:event_btnUbahActionPerformed
 
     /**
      * @param args the command line arguments
@@ -165,9 +242,9 @@ public class Parameter_oseanografi extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JTextField Hapus;
-    private javax.swing.JTextField Tambah;
-    private javax.swing.JTextField Ubah;
+    private javax.swing.JButton btnHapus;
+    private javax.swing.JButton btnSimpan;
+    private javax.swing.JButton btnUbah;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;

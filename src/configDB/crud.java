@@ -84,13 +84,13 @@ public class crud {
     }
     
     public void hapusUser(String id) {
-        String sql = "DELETE FROM user WHERE id_user = ?";
-        try (PreparedStatement perintah = koneksi.prepareStatement(sql)) {
-            perintah.setString(1, id);
-            perintah.executeUpdate();
-            JOptionPane.showMessageDialog(null, "Data User berhasil dihapus!");
-        } catch (SQLException e) {
-            JOptionPane.showMessageDialog(null, "Gagal Hapus Data User: " + e.getMessage());
+        try {
+            String sql = "DELETE FROM user WHERE id_user = '" + id + "'";
+            Statement st = koneksi.createStatement();
+            st.executeUpdate(sql);
+            JOptionPane.showMessageDialog(null, "Data berhasil dihapus!");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Gagal menghapus data: " + e.getMessage());
         }
     }
 
